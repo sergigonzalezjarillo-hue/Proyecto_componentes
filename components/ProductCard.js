@@ -11,11 +11,16 @@ export function crearProducto(producto, cantidadActual, onCambiarCantidad) {
   pPrecio.className = "precio";
   pPrecio.textContent = producto.precio + " €";
 
+  const pImg = document.createElement("img");
+  pImg.className = "imagen"
+  pImg.src = producto.img;
+  pImg.alt = producto.nombre;
+
   const pStock = document.createElement("p");
   pStock.className = "stock";
   pStock.textContent = "Stock disponible: " + disponibles;
 
-  card.append(titulo, pPrecio, pStock);
+  card.append(titulo, pImg, pPrecio, pStock);
 
   if (disponibles <= 2) {
     const avisoStock = document.createElement("span");

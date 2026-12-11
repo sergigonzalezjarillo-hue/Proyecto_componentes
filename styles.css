@@ -7,72 +7,31 @@ body {
   color: #1f2937;
 }
 
+/* ---- Página completa: catálogo a la izquierda, carrito a la derecha ---- */
 .layout {
   display: grid;
   grid-template-columns: 1fr 320px;
-  gap: 24px;
-  max-width: 1000px;
-  margin: 32px auto;
-  padding: 0 16px;
+  gap: 32px;
+  min-height: 100vh;
+  padding: 32px;
   align-items: start;
 }
 
+/* ---- Catálogo: tarjetas en fila ---- */
 #catalogo {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 #resumen {
   position: sticky;
-  top: 16px;
+  top: 32px;
 }
 
 /* ---- ProductCard ---- */
 .product-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-}
-
-.product-card button {
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 8px;
-  background: #2563eb;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.product-card button:disabled {
-  background: #d1d5db;
-  cursor: not-allowed;
-}
-
-.product-card .controles-cantidad {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.product-card .alerta-stock {
-  align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #fee2e2;
-  color: #b91c1c;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* ---- OrderSummary ---- */
-.order-summary {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -82,13 +41,96 @@ body {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-.order-summary button {
-  padding: 10px;
+.product-card h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+}
+
+.product-card .imagen {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.product-card p {
+  margin: 0;
+  font-size: 17px;
+}
+
+.product-card .precio {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.product-card .alerta-stock {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Controles abajo a la derecha: [-] cant [+] */
+.product-card .controles-cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: auto;
+  font-size: 18px;
+}
+
+.product-card button {
+  width: 38px;
+  height: 38px;
   border: none;
   border-radius: 8px;
-  background: #dc2626;
+  background: #2563eb;
   color: #fff;
+  font-size: 20px;
   cursor: pointer;
+}
+
+.product-card button:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+.product-card .cantidad-actual {
+  min-width: 24px;
+  text-align: center;
+}
+
+/* ---- OrderSummary (carrito) ---- */
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.order-summary h2 {
+  margin: 5;
+  font-size: 26px;
+}
+
+.order-summary p {
+  margin: 5;
+  font-size: 17px;
+}
+
+.order-summary .total-importe {
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .order-summary .envio-gratis {
@@ -96,7 +138,18 @@ body {
   font-weight: 600;
 }
 
-@media (max-width: 720px) {
-  .layout { grid-template-columns: 1fr; }
+.order-summary button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; min-height: 0; padding: 16px; }
+  #catalogo { grid-template-columns: 1fr; }
   #resumen { position: static; }
 }

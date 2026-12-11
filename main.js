@@ -45,7 +45,7 @@ function calcularResumen() {
   const importeTotal = centimos / 100;
   const envioGratis = importeTotal > 100;
   if (!envioGratis)
-    Math.round((100 - importeTotal) * 100) / 100;
+    var faltaParaEnvioGratis = Math.round((100 - importeTotal) * 100) / 100;
 
   return { totalUnidades, importeTotal, envioGratis, faltaParaEnvioGratis };
 }
