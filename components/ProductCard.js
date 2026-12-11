@@ -1,5 +1,5 @@
 // Firma esperada:
-export function crearProductCard(producto, cantidadActual, onCambiarCantidad) {
+export function crearProducto(producto, cantidadActual, onCambiarCantidad) {
   const card = document.createElement("article");
   card.className = "product-card";
 

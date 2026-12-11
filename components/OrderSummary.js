@@ -1,7 +1,7 @@
 // Ejemplo de objeto que recibe desde main.js:
 // resumen = { totalUnidades: 2, importeTotal: 110, envioGratis: true }
 
-export function crearOrderSummary(resumen, onVaciarCarrito) {
+export function carrito(resumen, onVaciarCarrito) {
   const panel = document.createElement("div");
   panel.className = "order-summary";
 
