@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-// Firma esperada:
->>>>>>> 5ac7e9f76e794f48a4c43b412478be8171454de6
 export function crearProducto(producto, cantidadActual, onCambiarCantidad) {
   const card = document.createElement("article");
   card.className = "product-card";
